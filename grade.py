@@ -132,6 +132,9 @@ def line(label, rows):
 
 def main():
     now = datetime.now(timezone.utc)
+    if not glob.glob("picks/*.json"):
+        print("No saved picks yet; nothing to grade and no email sent.")
+        return
     os.makedirs("results", exist_ok=True)
     newly = []
     for path in sorted(glob.glob("picks/*.json")):
